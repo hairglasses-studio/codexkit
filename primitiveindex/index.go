@@ -713,7 +713,7 @@ func isGitWorktreeDir(dir string) bool {
 
 func isSkippedSegment(seg string) bool {
 	switch seg {
-	case ".git", ".tools", "node_modules", ".venv", "vendor", "third_party", ".graveyard", ".codex-worktrees", ".worktrees", ".archive", ".scratch", "optoinvest", ".ouro":
+	case ".git", ".tools", "node_modules", ".venv", "vendor", "third_party", ".graveyard", ".codex-worktrees", ".worktrees", ".archive", ".scratch", "restricted-area", ".ouro":
 		return true
 	}
 	return strings.HasPrefix(seg, "s2f_") ||

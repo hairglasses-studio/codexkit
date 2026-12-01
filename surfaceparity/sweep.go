@@ -330,7 +330,7 @@ func generateCanonicalAgentsMD(repoName, language string) string {
 	b.WriteString("2. **Land through a PR**: Run the required scoped local gate, then use `hg-land` with its gate log. Never push directly to `origin/main`, force-push, or land another session's commits.\n")
 	b.WriteString("3. **Socket unlinking hazard**: Never run `make ci` or bare `unittest discover` in `scripts/`.\n")
 	b.WriteString("4. **Zero secret leakage**: Never write unmasked secrets, private keys, or tokens to disk, transcripts, or reports.\n")
-	b.WriteString("5. **AG2 Isolation & Cleanroom Demarcation (Hazard #10)**: StashApp and MEGA services, mounts, databases, and caches are strictly isolated to AG2 (`archglasses-2`); completely banned on AG1 and macbook. Claude delegates StashApp/MEGA tasks to AGY subagents.\n")
+	b.WriteString("5. **Service isolation**: Keep restricted services, mounts, databases and caches on their designated host only; delegate such tasks to a worker running there.\n")
 	return b.String()
 }
 

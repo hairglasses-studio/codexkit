@@ -152,9 +152,9 @@ func TestBuildExcludesArchiveAndVendorPaths(t *testing.T) {
 
 func TestShouldSkipDirExcludesEmployerOuroAndWorktrees(t *testing.T) {
 	skipCases := []string{
-		"optoinvest",
-		"optoinvest/repo",
-		"app/optoinvest",
+		"restricted-area",
+		"restricted-area/repo",
+		"app/restricted-area",
 		".ouro",
 		".ouro/skills",
 		"app/.ouro",
@@ -193,7 +193,7 @@ func TestShouldSkipDirExcludesEmployerOuroAndWorktrees(t *testing.T) {
 func TestBuildSkipsEmployerOuroAndWorktreesWhileIndexingActive(t *testing.T) {
 	root := t.TempDir()
 	writePrimitiveTestManifest(t, root)
-	writePrimitiveTestFile(t, root, "optoinvest/employer/.mcp.json", `{"mcpServers":{}}`)
+	writePrimitiveTestFile(t, root, "restricted-area/employer/.mcp.json", `{"mcpServers":{}}`)
 	writePrimitiveTestFile(t, root, ".ouro/legacy/.claude/settings.json", `{}`)
 	writePrimitiveTestFile(t, root, "app/.ouro/cached/.mcp.json", `{"mcpServers":{}}`)
 	writePrimitiveTestFile(t, root, "app/.claude/worktrees/wt1/.mcp.json", `{"mcpServers":{}}`)

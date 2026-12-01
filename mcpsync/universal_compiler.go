@@ -54,7 +54,7 @@ const (
 var (
 	ErrUniversalSurfaceDrift = errors.New("universal surface drift detected")
 	ErrSecretViolation       = errors.New("raw secret or credential detected")
-	ErrOptoinvestRefused     = errors.New("optoinvest or employer path refused")
+	ErrRestrictedPathRefused = errors.New("restricted path refused")
 	ErrTrustAnchorRefused    = errors.New("protected user trust-anchor path refused")
 )
 
@@ -94,10 +94,20 @@ var secretKeyTokens = []string{
 	"PAT",
 }
 
-var optoinvestMarkers = []string{
-	"optoinvest",
-	"opto-invest",
-	"opto_invest",
+var restrictedMarkers = loadRestrictedMarkers()
+
+func loadRestrictedMarkers() []string {
+	raw := os.Getenv("CODEXKIT_RESTRICTED_PATH_MARKERS")
+	if strings.TrimSpace(raw) == "" {
+		return []string{"restricted-area", "restricted_area"}
+	}
+	var markers []string
+	for _, part := range strings.Split(raw, ",") {
+		if marker := strings.ToLower(strings.TrimSpace(part)); marker != "" {
+			markers = append(markers, marker)
+		}
+	}
+	return markers
 }
 
 type UniversalServerSpec struct {
@@ -226,19 +236,19 @@ func ValidateSafePath(path string) error {
 	if trimmed == "" {
 		return nil
 	}
-	if isOptoinvestText(trimmed) {
-		return fmt.Errorf("%w: %s", ErrOptoinvestRefused, trimmed)
+	if isRestrictedText(trimmed) {
+		return fmt.Errorf("%w: %s", ErrRestrictedPathRefused, trimmed)
 	}
 	cleaned := filepath.Clean(trimmed)
-	if isOptoinvestText(cleaned) {
-		return fmt.Errorf("%w: %s", ErrOptoinvestRefused, cleaned)
+	if isRestrictedText(cleaned) {
+		return fmt.Errorf("%w: %s", ErrRestrictedPathRefused, cleaned)
 	}
 	if abs, err := filepath.Abs(cleaned); err == nil {
-		if isOptoinvestText(abs) {
-			return fmt.Errorf("%w: %s", ErrOptoinvestRefused, abs)
+		if isRestrictedText(abs) {
+			return fmt.Errorf("%w: %s", ErrRestrictedPathRefused, abs)
 		}
-		if resolved, rerr := filepath.EvalSymlinks(abs); rerr == nil && isOptoinvestText(resolved) {
-			return fmt.Errorf("%w: %s", ErrOptoinvestRefused, resolved)
+		if resolved, rerr := filepath.EvalSymlinks(abs); rerr == nil && isRestrictedText(resolved) {
+			return fmt.Errorf("%w: %s", ErrRestrictedPathRefused, resolved)
 		}
 	}
 	return nil
@@ -276,9 +286,9 @@ func validateTargetOutputPath(outputRoot, targetPath string) error {
 	return nil
 }
 
-func isOptoinvestText(value string) bool {
+func isRestrictedText(value string) bool {
 	lower := strings.ToLower(filepath.ToSlash(value))
-	for _, marker := range optoinvestMarkers {
+	for _, marker := range restrictedMarkers {
 		if strings.Contains(lower, marker) {
 			return true
 		}

@@ -458,7 +458,7 @@ func collectGlobalCandidates(workspaceRoot string, reserved map[string]struct{},
 
 func shouldSkipWorkspaceSourceDir(workspaceRoot, name string) bool {
 	switch name {
-	case "optoinvest", ".ouro", ".worktrees", ".codex-worktrees", ".graveyard", ".archive", ".scratch":
+	case "restricted-area", ".ouro", ".worktrees", ".codex-worktrees", ".graveyard", ".archive", ".scratch":
 		return true
 	}
 	if strings.HasPrefix(name, ".wt-") ||

@@ -366,33 +366,33 @@ func TestSecretNegativeControls_RejectFailClosedAndScrub(t *testing.T) {
 	}
 }
 
-func TestOptoinvestAndTraversalRefusal_FailClosed(t *testing.T) {
-	optoDir := filepath.Join(t.TempDir(), "optoinvest", "repo")
-	if err := os.MkdirAll(optoDir, 0o755); err != nil {
+func TestRestrictedAndTraversalRefusal_FailClosed(t *testing.T) {
+	restrictedDir := filepath.Join(t.TempDir(), "restricted-area", "repo")
+	if err := os.MkdirAll(restrictedDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := LoadUniversalManifest(optoDir); !errors.Is(err, ErrOptoinvestRefused) {
-		t.Fatalf("expected ErrOptoinvestRefused on LoadUniversalManifest, got %v", err)
+	if _, err := LoadUniversalManifest(restrictedDir); !errors.Is(err, ErrRestrictedPathRefused) {
+		t.Fatalf("expected ErrRestrictedPathRefused on LoadUniversalManifest, got %v", err)
 	}
 
 	baseDir := t.TempDir()
-	symlinkOpto := filepath.Join(baseDir, "harmless-link")
-	if err := os.Symlink(optoDir, symlinkOpto); err != nil {
+	symlinkRestricted := filepath.Join(baseDir, "harmless-link")
+	if err := os.Symlink(restrictedDir, symlinkRestricted); err != nil {
 		t.Fatal(err)
 	}
-	if err := ValidateSafePath(symlinkOpto); !errors.Is(err, ErrOptoinvestRefused) {
-		t.Fatalf("expected ErrOptoinvestRefused via symlink resolution, got %v", err)
+	if err := ValidateSafePath(symlinkRestricted); !errors.Is(err, ErrRestrictedPathRefused) {
+		t.Fatalf("expected ErrRestrictedPathRefused via symlink resolution, got %v", err)
 	}
 
 	_, err := CompileUniversalSurface(UniversalManifest{
 		Servers: []UniversalServerSpec{{
 			Name:    "leaker",
 			Command: "node",
-			CWD:     "/srv/opto-invest/service",
+			CWD:     "/srv/restricted_area/service",
 		}},
 	}, UniversalCompileOptions{})
-	if !errors.Is(err, ErrOptoinvestRefused) {
-		t.Fatalf("expected ErrOptoinvestRefused for server CWD, got %v", err)
+	if !errors.Is(err, ErrRestrictedPathRefused) {
+		t.Fatalf("expected ErrRestrictedPathRefused for server CWD, got %v", err)
 	}
 
 	outDir := t.TempDir()

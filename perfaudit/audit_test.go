@@ -164,7 +164,7 @@ func TestAudit_SkipsRuntimeArchiveAndDependencyTrees(t *testing.T) {
 		".codex-worktrees/run/.agents/skills/copy/SKILL.md",
 		".claude/worktrees/wt1/.agents/skills/copy/SKILL.md",
 		".ouro/.agents/skills/copy/SKILL.md",
-		"optoinvest/.agents/skills/copy/SKILL.md",
+		"restricted-area/.agents/skills/copy/SKILL.md",
 		"sub-wt-1/.agents/skills/copy/SKILL.md",
 		".wt-1/.agents/skills/copy/SKILL.md",
 		".hg-anchor-edit-1/.agents/skills/copy/SKILL.md",
