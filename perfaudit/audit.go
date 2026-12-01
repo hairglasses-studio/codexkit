@@ -57,7 +57,7 @@ var ignoredDirNames = map[string]bool{
 	"htmlcov":              true,
 	"imported":             true,
 	"node_modules":         true,
-	"optoinvest":           true,
+	"restricted-area":      true,
 	"vault":                true,
 	"vendor":               true,
 	"venv":                 true,

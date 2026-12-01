@@ -572,8 +572,8 @@ func TestShouldSkipDirSkipsEmployerOuroAndWorktrees(t *testing.T) {
 		rel  string
 		name string
 	}{
-		{"optoinvest", "optoinvest"},
-		{"optoinvest/repo", "repo"},
+		{"restricted-area", "restricted-area"},
+		{"restricted-area/repo", "repo"},
 		{".ouro", ".ouro"},
 		{"sub/.ouro", ".ouro"},
 		{".claude/worktrees", "worktrees"},
@@ -617,14 +617,14 @@ func TestAuditIncludesActiveScopeAndSkipsEmployerAndWorktrees(t *testing.T) {
 	writeUnificationFile(t, root, "active-svc/scripts/run.sh", "#!/usr/bin/env bash\necho ok\n")
 	writeUnificationFile(t, root, "active-svc/.claude/worktrees/wt1/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
 	writeUnificationFile(t, root, "active-svc/.ouro/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
-	writeUnificationFile(t, root, "active-svc/optoinvest/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
+	writeUnificationFile(t, root, "active-svc/restricted-area/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
 	writeUnificationFile(t, root, "active-svc/sub-wt-1/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
 	writeUnificationFile(t, root, "active-svc/.wt-1/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
 	writeUnificationFile(t, root, "active-svc/.hg-anchor-edit-1/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
 	writeUnificationFile(t, root, "op-app/README.md", "# Op\n")
 	writeUnificationFile(t, root, "fp-app/README.md", "# FP\n")
 	writeUnificationFile(t, root, "compat-app/scripts/ignored.sh", "#!/usr/bin/env bash\necho skip\n")
-	writeUnificationFile(t, root, "optoinvest/ROADMAP.md", "# Secret\n")
+	writeUnificationFile(t, root, "restricted-area/ROADMAP.md", "# Secret\n")
 	writeUnificationFile(t, root, ".ouro/ROADMAP.md", "# Ouro\n")
 	writeUnificationFile(t, root, "op-app-wt-1/ROADMAP.md", "# WT\n")
 	writeUnificationFile(t, root, ".wt-2/ROADMAP.md", "# WT2\n")

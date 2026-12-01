@@ -91,8 +91,8 @@ var (
 	reGeneric7 = regexp.MustCompile(`^\.wt-([^/]+)/(.+)$`)
 	reGeneric8 = regexp.MustCompile(`^([a-zA-Z0-9_\.\-]+)-wt-([^/]+)/(.+)$`)
 
-	reSchemeHostId = regexp.MustCompile(`(?i)^([a-z0-9_-]+):(?:archglasses[-:]?([1-6])|ag([1-6])|archglasses)[-:](.*)$`)
-	reHostId       = regexp.MustCompile(`(?i)^(?:archglasses[-:]?([1-6])|ag([1-6])|archglasses)[-:](.*)$`)
+	reSchemeHostId = regexp.MustCompile(`(?i)^([a-z0-9_-]+):(?:node[-:]?([1-6])|nd([1-6])|node)[-:](.*)$`)
+	reHostId       = regexp.MustCompile(`(?i)^(?:node[-:]?([1-6])|nd([1-6])|node)[-:](.*)$`)
 )
 
 func extractHostPrefix(raw string) (string, string) {
@@ -534,27 +534,27 @@ func PathsOverlap(a, b string) bool {
 func CanonicalHost(h string) string {
 	s := strings.ToLower(strings.TrimSpace(h))
 	switch s {
-	case "ag1", "archglasses", "archglasses-1", "archglasses1":
-		return "archglasses"
-	case "ag2", "archglasses-2", "archglasses2":
-		return "archglasses-2"
-	case "ag3", "archglasses-3", "archglasses3":
-		return "archglasses-3"
-	case "ag4", "archglasses-4", "archglasses4":
-		return "archglasses-4"
-	case "ag5", "archglasses-5", "archglasses5":
-		return "archglasses-5"
-	case "ag6", "archglasses-6", "archglasses6":
-		return "archglasses-6"
+	case "nd1", "node", "node-1", "node1":
+		return "node"
+	case "nd2", "node-2", "node2":
+		return "node-2"
+	case "nd3", "node-3", "node3":
+		return "node-3"
+	case "nd4", "node-4", "node4":
+		return "node-4"
+	case "nd5", "node-5", "node5":
+		return "node-5"
+	case "nd6", "node-6", "node6":
+		return "node-6"
 	}
 	return s
 }
 
 func resolveHostString(n string) string {
 	if n == "" || n == "1" {
-		return "archglasses"
+		return "node"
 	}
-	return "archglasses-" + n
+	return "node-" + n
 }
 
 func CanonicalAddress(addr string) string {
@@ -567,8 +567,8 @@ func CanonicalAddress(addr string) string {
 	if canon := CanonicalHost(ls); canon != ls {
 		return canon
 	}
-	if ls == "archglasses" || ls == "ag1" || ls == "archglasses-1" || ls == "archglasses1" {
-		return "archglasses"
+	if ls == "node" || ls == "nd1" || ls == "node-1" || ls == "node1" {
+		return "node"
 	}
 
 	if m := reSchemeHostId.FindStringSubmatch(ls); len(m) == 5 {

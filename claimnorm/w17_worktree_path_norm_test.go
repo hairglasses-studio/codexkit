@@ -178,11 +178,11 @@ func TestWorkspaceRootAndHostPrefixes(t *testing.T) {
 		WorkspaceRoot: "/srv/workspace",
 		RepoHint:      "codexkit",
 	}
-	raw := "AG1:/srv/workspace/.claude/worktrees/lane-1/codexkit/pkg/foo.go"
+	raw := "ND1:/srv/workspace/.claude/worktrees/lane-1/codexkit/pkg/foo.go"
 	norm := NormalizeWithOptions(raw, opts)
 
-	if norm.Host != "AG1" {
-		t.Fatalf("expected host AG1, got %s", norm.Host)
+	if norm.Host != "ND1" {
+		t.Fatalf("expected host ND1, got %s", norm.Host)
 	}
 	if norm.Canonical != "pkg/foo.go" {
 		t.Fatalf("expected canonical pkg/foo.go, got %s", norm.Canonical)
@@ -224,39 +224,39 @@ func TestKnownReposPreWorktreeDetection(t *testing.T) {
 }
 
 func TestCanonicalAddressParity(t *testing.T) {
-	if CanonicalAddress("ag1") != "archglasses" {
-		t.Fatalf("expected ag1 -> archglasses, got %s", CanonicalAddress("ag1"))
+	if CanonicalAddress("nd1") != "node" {
+		t.Fatalf("expected nd1 -> node, got %s", CanonicalAddress("nd1"))
 	}
-	if CanonicalAddress("archglasses") != "archglasses" {
-		t.Fatalf("expected archglasses -> archglasses, got %s", CanonicalAddress("archglasses"))
+	if CanonicalAddress("node") != "node" {
+		t.Fatalf("expected node -> node, got %s", CanonicalAddress("node"))
 	}
-	if CanonicalAddress("archglasses-1") != "archglasses" {
-		t.Fatalf("expected archglasses-1 -> archglasses, got %s", CanonicalAddress("archglasses-1"))
+	if CanonicalAddress("node-1") != "node" {
+		t.Fatalf("expected node-1 -> node, got %s", CanonicalAddress("node-1"))
 	}
-	if CanonicalAddress("claude:ag1-abc") != "claude:archglasses-abc" {
-		t.Fatalf("expected claude:ag1-abc -> claude:archglasses-abc, got %s", CanonicalAddress("claude:ag1-abc"))
+	if CanonicalAddress("claude:nd1-abc") != "claude:node-abc" {
+		t.Fatalf("expected claude:nd1-abc -> claude:node-abc, got %s", CanonicalAddress("claude:nd1-abc"))
 	}
-	if CanonicalAddress("claude:archglasses-abc") != "claude:archglasses-abc" {
-		t.Fatalf("expected claude:archglasses-abc -> claude:archglasses-abc, got %s", CanonicalAddress("claude:archglasses-abc"))
+	if CanonicalAddress("claude:node-abc") != "claude:node-abc" {
+		t.Fatalf("expected claude:node-abc -> claude:node-abc, got %s", CanonicalAddress("claude:node-abc"))
 	}
-	if CanonicalAddress("claude:archglasses-1-abc") != "claude:archglasses-abc" {
-		t.Fatalf("expected claude:archglasses-1-abc -> claude:archglasses-abc, got %s", CanonicalAddress("claude:archglasses-1-abc"))
+	if CanonicalAddress("claude:node-1-abc") != "claude:node-abc" {
+		t.Fatalf("expected claude:node-1-abc -> claude:node-abc, got %s", CanonicalAddress("claude:node-1-abc"))
 	}
-	if CanonicalAddress("ag2") != "archglasses-2" {
-		t.Fatalf("expected ag2 -> archglasses-2, got %s", CanonicalAddress("ag2"))
+	if CanonicalAddress("nd2") != "node-2" {
+		t.Fatalf("expected nd2 -> node-2, got %s", CanonicalAddress("nd2"))
 	}
-	if CanonicalAddress("claude:ag4-session") != "claude:archglasses-4-session" {
-		t.Fatalf("expected claude:ag4-session -> claude:archglasses-4-session, got %s", CanonicalAddress("claude:ag4-session"))
+	if CanonicalAddress("claude:nd4-session") != "claude:node-4-session" {
+		t.Fatalf("expected claude:nd4-session -> claude:node-4-session, got %s", CanonicalAddress("claude:nd4-session"))
 	}
-	if CanonicalAddress("claude:archglasses-4-session") != "claude:archglasses-4-session" {
-		t.Fatalf("expected claude:archglasses-4-session -> claude:archglasses-4-session, got %s", CanonicalAddress("claude:archglasses-4-session"))
+	if CanonicalAddress("claude:node-4-session") != "claude:node-4-session" {
+		t.Fatalf("expected claude:node-4-session -> claude:node-4-session, got %s", CanonicalAddress("claude:node-4-session"))
 	}
 }
 
 func TestPhysicalLocations(t *testing.T) {
 	opts := Options{RepoHint: "codexkit"}
 
-	phys1 := "AG1:/opt/bin/tool"
+	phys1 := "ND1:/opt/bin/tool"
 	if !IsPhysicalLocation(phys1, opts) {
 		t.Fatalf("expected %s to be physical", phys1)
 	}
@@ -264,8 +264,8 @@ func TestPhysicalLocations(t *testing.T) {
 	if !norm1.Physical {
 		t.Fatalf("expected normalized physical to be true")
 	}
-	if norm1.Host != "AG1" {
-		t.Fatalf("expected host AG1, got %s", norm1.Host)
+	if norm1.Host != "ND1" {
+		t.Fatalf("expected host ND1, got %s", norm1.Host)
 	}
 
 	phys2 := "~/.local/bin/hg-tier1"
@@ -281,30 +281,30 @@ func TestPhysicalLocations(t *testing.T) {
 		ID:      "claim-phys-1",
 		Session: "session-a",
 		Agent:   "agent-a",
-		Paths:   []string{"AG1:/opt/bin/tool"},
+		Paths:   []string{"ND1:/opt/bin/tool"},
 	}
 	claimB := Claim{
 		ID:      "claim-phys-2",
 		Session: "session-b",
 		Agent:   "agent-b",
-		Paths:   []string{"archglasses:/opt/bin/tool"},
+		Paths:   []string{"node:/opt/bin/tool"},
 	}
 	claimDiffHost := Claim{
 		ID:      "claim-phys-3",
 		Session: "session-c",
 		Agent:   "agent-c",
-		Paths:   []string{"AG4:/opt/bin/tool"},
+		Paths:   []string{"ND4:/opt/bin/tool"},
 	}
 	claimRoot := Claim{
 		ID:      "claim-phys-root",
 		Session: "session-r",
 		Agent:   "agent-r",
-		Paths:   []string{"AG1:/"},
+		Paths:   []string{"ND1:/"},
 	}
 
 	conflictsSame := CheckConflicts(claimA, []Claim{claimB}, opts)
 	if len(conflictsSame) != 1 {
-		t.Fatalf("expected conflict between AG1 and archglasses physical paths")
+		t.Fatalf("expected conflict between ND1 and node physical paths")
 	}
 
 	conflictsRoot := CheckConflicts(claimRoot, []Claim{claimB}, opts)
@@ -314,7 +314,7 @@ func TestPhysicalLocations(t *testing.T) {
 
 	conflictsDiff := CheckConflicts(claimA, []Claim{claimDiffHost}, opts)
 	if len(conflictsDiff) != 0 {
-		t.Fatalf("expected no conflict between AG1 and AG4 physical paths")
+		t.Fatalf("expected no conflict between ND1 and ND4 physical paths")
 	}
 }
 
@@ -402,22 +402,22 @@ func TestHostSelfExclusion(t *testing.T) {
 
 	claimA := Claim{
 		ID:      "claim-1",
-		Session: "ag4-session-1",
-		Agent:   "ag4",
+		Session: "nd4-session-1",
+		Agent:   "nd4",
 		Repo:    "codexkit",
 		Paths:   []string{"claimnorm/w17_worktree_path_norm.go"},
 	}
 	claimB := Claim{
 		ID:      "claim-1-variant",
-		Session: "archglasses-4-session-1",
-		Agent:   "archglasses-4",
+		Session: "node-4-session-1",
+		Agent:   "node-4",
 		Repo:    "codexkit",
 		Paths:   []string{"claimnorm/w17_worktree_path_norm.go"},
 	}
 
 	conflicts := CheckConflicts(claimA, []Claim{claimB}, opts)
 	if len(conflicts) != 0 {
-		t.Fatalf("expected ag4 vs archglasses-4 self-exclusion to produce 0 conflicts, got %d", len(conflicts))
+		t.Fatalf("expected nd4 vs node-4 self-exclusion to produce 0 conflicts, got %d", len(conflicts))
 	}
 }
 
